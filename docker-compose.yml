@@ -1,0 +1,32 @@
+# Defines the services (containers) that make up your application.
+services:
+  # The Backend Service (Flask API)
+  backend:
+    # Tells Docker Compose to build the image from the Dockerfile in the current directory ('.').
+    build: .
+    container_name: backend_api
+    # Maps port 5000 on your local machine to port 5000 inside the container.
+    ports:
+      - "5000:5000"
+    # Optional: Mounts the source code for live-reloading during development.
+    # Any change in your local '/app' directory will be reflected inside the container.
+    volumes:
+      - ./app:/app/app
+      - ./config.py:/app/config.py
+      - ./run.py:/app/run.py
+    environment:
+      - FLASK_ENV=development
+
+  # The Frontend Service (React App)
+  frontend:
+    # Tells Docker Compose to look for the Dockerfile in the './frontend' subdirectory.
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend_ui
+    # Maps port 80 on your local machine to port 80 inside the container (standard HTTP port).
+    ports:
+      - "80:80"
+    # Ensures that the 'backend' service is started before the 'frontend' service.
+    depends_on:
+      - backend
