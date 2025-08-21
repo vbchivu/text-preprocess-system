@@ -39,8 +39,8 @@ This method ensures a consistent environment and is the simplest way to get star
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
+git clone https://github.com/vbchivu/text-preprocess-system.git
+cd text-preprocess-system
 
 # Run the setup script (one time only)
 bash setup.sh
